@@ -1,31 +1,7 @@
 import { PageLayout } from "@/components/layout/PageLayout";
 import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { insertInquirySchema, type InsertInquiry } from "@shared/schema";
-import { useCreateInquiry } from "@/hooks/use-inquiries";
 
 export default function Contact() {
-  const createInquiry = useCreateInquiry();
-  
-  const form = useForm<InsertInquiry>({
-    resolver: zodResolver(insertInquirySchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      message: "",
-    }
-  });
-
-  const onSubmit = (data: InsertInquiry) => {
-    createInquiry.mutate(data, {
-      onSuccess: () => {
-        form.reset();
-      }
-    });
-  };
-
   return (
     <PageLayout>
       {/* Header */}
@@ -52,7 +28,7 @@ export default function Contact() {
               
               <h2 className="font-serif text-3xl font-bold mb-8 relative z-10">Get in Touch</h2>
               <p className="text-white/70 mb-12 font-light leading-relaxed relative z-10">
-                We are available to evaluate your case and provide strategic legal direction. Reach out to us directly or fill out the form.
+                We are available to evaluate your case and provide strategic legal direction. Reach out to us directly by phone or email.
               </p>
 
               <div className="space-y-8 relative z-10">
@@ -111,76 +87,52 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Form Panel */}
+            {/* Message Panel */}
             <div className="lg:w-3/5 p-12">
-              <h3 className="font-serif text-2xl font-bold text-primary mb-8">Send an Inquiry</h3>
-              
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Name Input */}
-                  <div>
-                    <label className="block text-sm font-semibold text-primary mb-2">Full Name</label>
-                    <input 
-                      {...form.register("name")}
-                      className={`w-full px-4 py-3 bg-secondary/50 border ${form.formState.errors.name ? 'border-destructive' : 'border-border'} rounded focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all duration-200 text-foreground`}
-                      placeholder="John Doe"
-                    />
-                    {form.formState.errors.name && (
-                      <p className="text-destructive text-xs mt-1">{form.formState.errors.name.message}</p>
-                    )}
-                  </div>
+              <h3 className="font-serif text-2xl font-bold text-primary mb-4">Send a Message</h3>
+              <p className="text-muted-foreground leading-relaxed mb-8">
+                To keep the site lightweight (no database-backed inquiry storage), please email your details and we will respond promptly.
+              </p>
 
-                  {/* Phone Input */}
-                  <div>
-                    <label className="block text-sm font-semibold text-primary mb-2">Phone Number</label>
-                    <input 
-                      {...form.register("phone")}
-                      className={`w-full px-4 py-3 bg-secondary/50 border ${form.formState.errors.phone ? 'border-destructive' : 'border-border'} rounded focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all duration-200 text-foreground`}
-                      placeholder="+91 98765 43210"
-                    />
-                    {form.formState.errors.phone && (
-                      <p className="text-destructive text-xs mt-1">{form.formState.errors.phone.message}</p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Email Input */}
-                <div>
-                  <label className="block text-sm font-semibold text-primary mb-2">Email Address</label>
-                  <input 
-                    {...form.register("email")}
-                    type="email"
-                    className={`w-full px-4 py-3 bg-secondary/50 border ${form.formState.errors.email ? 'border-destructive' : 'border-border'} rounded focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all duration-200 text-foreground`}
-                    placeholder="john@example.com"
-                  />
-                  {form.formState.errors.email && (
-                    <p className="text-destructive text-xs mt-1">{form.formState.errors.email.message}</p>
-                  )}
-                </div>
-
-                {/* Message Input */}
-                <div>
-                  <label className="block text-sm font-semibold text-primary mb-2">Case Details / Message</label>
-                  <textarea 
-                    {...form.register("message")}
-                    rows={5}
-                    className={`w-full px-4 py-3 bg-secondary/50 border ${form.formState.errors.message ? 'border-destructive' : 'border-border'} rounded focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all duration-200 text-foreground resize-none`}
-                    placeholder="Briefly describe your legal requirement..."
-                  ></textarea>
-                  {form.formState.errors.message && (
-                    <p className="text-destructive text-xs mt-1">{form.formState.errors.message.message}</p>
-                  )}
-                </div>
-
-                <button 
-                  type="submit"
-                  disabled={createInquiry.isPending}
-                  className="w-full md:w-auto px-8 py-4 bg-primary text-white font-bold rounded hover:bg-primary/90 transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed border border-transparent hover:border-accent"
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a
+                  href="mailto:contact@sgrlawoffice.com?subject=Consultation%20Request"
+                  className="group p-6 bg-secondary/40 border border-border rounded hover:border-accent transition-colors"
                 >
-                  {createInquiry.isPending ? "Sending..." : "Submit Inquiry"}
-                  <Send className="h-5 w-5 text-accent" />
-                </button>
-              </form>
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-primary/5 rounded-full shrink-0 group-hover:bg-accent/10 transition-colors">
+                      <Mail className="h-6 w-6 text-accent" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-primary mb-1">Email</h4>
+                      <p className="text-sm text-muted-foreground">contact@sgrlawoffice.com</p>
+                    </div>
+                  </div>
+                </a>
+
+                <a
+                  href="tel:+919876543210"
+                  className="group p-6 bg-secondary/40 border border-border rounded hover:border-accent transition-colors"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-primary/5 rounded-full shrink-0 group-hover:bg-accent/10 transition-colors">
+                      <Phone className="h-6 w-6 text-accent" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-primary mb-1">Call</h4>
+                      <p className="text-sm text-muted-foreground">+91 98765 43210</p>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <a
+                href="mailto:contact@sgrlawoffice.com?subject=Consultation%20Request"
+                className="mt-10 inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary text-white font-bold rounded hover:bg-primary/90 transition-all duration-300 border border-transparent hover:border-accent"
+              >
+                Compose Email
+                <Send className="h-5 w-5 text-accent" />
+              </a>
             </div>
 
           </div>

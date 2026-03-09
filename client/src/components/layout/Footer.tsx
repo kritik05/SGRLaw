@@ -11,11 +11,14 @@ export function Footer() {
             <Link href="/" className="flex items-center gap-3">
               <Scale className="h-8 w-8 text-accent" />
               <div className="flex flex-col">
-                <span className="font-serif text-2xl font-bold tracking-wider text-white">SGR LAW</span>
+                <span className="font-serif text-2xl font-bold tracking-wider text-white">SGR Law Offices</span>
               </div>
             </Link>
             <p className="text-muted/70 text-sm leading-relaxed">
               Decades of uncompromising legal excellence. Specializing in commercial litigation, property disputes, and delivering justice with integrity and authority.
+            </p>
+            <p className="text-accent text-sm font-medium">
+              We undertake pro bono cases for eligible clients.
             </p>
           </div>
 
@@ -71,7 +74,7 @@ export function Footer() {
         </div>
         
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted/50">
-          <p>© {new Date().getFullYear()} SGR Law Office. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} SGR Law Offices. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-accent transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-accent transition-colors">Terms of Service</a>

@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { ArrowRight, Briefcase, Scale, ShieldCheck, Award, ChevronRight } from "lucide-react";
+import { ArrowRight, Briefcase, Scale, ShieldCheck, ChevronRight } from "lucide-react";
 import { useNews } from "@/hooks/use-news";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -11,43 +11,25 @@ export default function Home() {
     <PageLayout>
       {/* Hero Section */}
       <section className="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
-        {/* elegant supreme court library image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2070&auto=format&fit=crop")' }}
-        />
-        <div className="absolute inset-0 bg-primary/80 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-transparent" />
-        
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-black/20 backdrop-blur-sm text-accent mb-8 animate-slide-up">
-            <Award className="h-4 w-4" />
-            <span className="text-sm font-medium uppercase tracking-widest">Est. 1994 • Delhi High Court</span>
-          </div>
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight animate-slide-up-delayed drop-shadow-lg">
-            Justice Built On <br />
-            <span className="gold-gradient-text">Unwavering Integrity</span>
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto animate-slide-up-delayed-2 font-light">
-            Led by Advocate Praveen Kumar Aggarwal. 30 years of courtroom mastery. Over 10,000 cases fought with absolute dedication.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up-delayed-2">
-            <Link 
-              href="/contact"
-              className="w-full sm:w-auto px-8 py-4 bg-accent text-accent-foreground font-bold rounded-sm hover:bg-accent/90 transition-all duration-300 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:-translate-y-1 flex items-center justify-center gap-2"
-            >
-              Request Consultation
-              <ArrowRight className="h-5 w-5" />
-            </Link>
-            <Link 
-              href="/about"
-              className="w-full sm:w-auto px-8 py-4 bg-white/10 text-white font-bold rounded-sm border border-white/20 hover:bg-white/20 transition-all duration-300 backdrop-blur-md flex items-center justify-center gap-2"
-            >
-              Meet The Team
-            </Link>
-          </div>
-        </div>
-      </section>
+  {/* The Background Image */}
+  <div
+    className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-700"
+    style={{ backgroundImage: 'url("/hero-banner.png")' }}
+  />
+  
+  {/* Single Balanced Overlay: Darker at bottom for text, lighter at top for the image */}
+  <div className="absolute inset-0 bg-gradient-to-b from-primary/20 via-primary/40 to-primary/70" />
+  
+  <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+    <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight animate-slide-up-delayed drop-shadow-xl">
+      Justice Built On <br />
+      <span className="gold-gradient-text">Unwavering Integrity</span>
+    </h1>
+    <p className="text-lg md:text-xl text-white mb-10 max-w-2xl mx-auto animate-slide-up-delayed-2 font-light">
+      Led by Advocate Praveen Kumar Aggarwal. 30 years of courtroom mastery. Over 10,000 cases fought with absolute dedication.
+    </p>
+  </div>
+</section>
 
       {/* Stats Section */}
       <section className="py-16 bg-white border-b border-muted">
@@ -129,12 +111,17 @@ export default function Home() {
             </div>
           ) : newsItems && newsItems.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {newsItems.slice(0, 3).map((item, i) => (
+              {newsItems.slice(0, 3).map((item, i) => {
+                const articleUrl = /^https?:\/\//i.test(item.url) ? item.url : "";
+                return (
                 <a 
                   key={i} 
-                  href={item.url} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
+                  href={articleUrl || "#"} 
+                  target={articleUrl ? "_blank" : undefined} 
+                  rel={articleUrl ? "noopener noreferrer" : undefined}
+                  onClick={(event) => {
+                    if (!articleUrl) event.preventDefault();
+                  }}
                   className="group flex flex-col bg-secondary rounded-sm overflow-hidden hover:shadow-lg transition-all duration-300"
                 >
                   {item.imageUrl ? (
@@ -168,7 +155,8 @@ export default function Home() {
                     </span>
                   </div>
                 </a>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <div className="text-center py-12 text-muted-foreground">

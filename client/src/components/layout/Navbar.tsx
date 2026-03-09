@@ -38,9 +38,8 @@ export function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-2xl font-bold tracking-wider text-white">
-                SGR <span className="gold-gradient-text">LAW</span>
+                SGR <span className="gold-gradient-text">Law Offices</span>
               </span>
-              <span className="text-xs text-muted/80 tracking-[0.2em] font-medium">ADVOCATES & SOLICITORS</span>
             </div>
           </Link>
 
@@ -60,12 +59,6 @@ export function Navbar() {
                 )}
               </Link>
             ))}
-            <Link 
-              href="/contact" 
-              className="px-6 py-2.5 bg-accent text-accent-foreground font-semibold rounded hover:bg-accent/90 transition-all duration-300 hover:shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:-translate-y-0.5"
-            >
-              Consult Now
-            </Link>
           </nav>
 
           {/* Mobile Menu Button */}

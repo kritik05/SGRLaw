@@ -53,12 +53,17 @@ export default function News() {
 
           {!isLoading && !isError && newsItems && newsItems.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {newsItems.map((item, idx) => (
+              {newsItems.map((item, idx) => {
+                const articleUrl = /^https?:\/\//i.test(item.url) ? item.url : "";
+                return (
                 <a 
                   key={idx}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={articleUrl || "#"}
+                  target={articleUrl ? "_blank" : undefined}
+                  rel={articleUrl ? "noopener noreferrer" : undefined}
+                  onClick={(event) => {
+                    if (!articleUrl) event.preventDefault();
+                  }}
                   className="group flex flex-col bg-white rounded-sm border border-border shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden hover:-translate-y-1"
                 >
                   {item.imageUrl ? (
@@ -98,7 +103,8 @@ export default function News() {
                     </div>
                   </div>
                 </a>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
