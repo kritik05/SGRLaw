@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Scale, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -33,9 +33,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="p-2 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors">
-              <Scale className="h-8 w-8 text-accent" />
-            </div>
+            <img src="/logo.jpeg" alt="SGR Law Offices logo" className="h-10 w-10 object-cover" />
             <div className="flex flex-col">
               <span className="font-serif text-2xl font-bold tracking-wider text-white">
                 SGR <span className="gold-gradient-text">Law Offices</span>

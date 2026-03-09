@@ -34,27 +34,12 @@ export default function Contact() {
               <div className="space-y-8 relative z-10">
                 <div className="flex items-start gap-4">
                   <div className="p-3 bg-white/10 rounded-full shrink-0">
-                    <MapPin className="h-6 w-6 text-accent" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg mb-1">Chambers</h4>
-                    <p className="text-white/70 text-sm leading-relaxed">
-                      Supreme Court of India & <br />
-                      High Court of Delhi<br />
-                      New Delhi, India
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-white/10 rounded-full shrink-0">
                     <Phone className="h-6 w-6 text-accent" />
                   </div>
                   <div>
                     <h4 className="font-bold text-lg mb-1">Phone</h4>
                     <p className="text-white/70 text-sm">
-                      +91 98765 43210<br />
-                      +91 11 2345 6789
+                      +91 98739 35534<br />
                     </p>
                   </div>
                 </div>
@@ -66,8 +51,7 @@ export default function Contact() {
                   <div>
                     <h4 className="font-bold text-lg mb-1">Email</h4>
                     <p className="text-white/70 text-sm">
-                      contact@sgrlawoffice.com<br />
-                      pka@sgrlawoffice.com
+                      aggarwal_parveenkumar@yahoo.co.in<br />
                     </p>
                   </div>
                 </div>
@@ -80,7 +64,7 @@ export default function Contact() {
                     <h4 className="font-bold text-lg mb-1">Working Hours</h4>
                     <p className="text-white/70 text-sm">
                       Monday - Saturday<br />
-                      9:30 AM - 7:30 PM
+                      10:00 AM - 6:30 PM
                     </p>
                   </div>
                 </div>
@@ -96,7 +80,7 @@ export default function Contact() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <a
-                  href="mailto:contact@sgrlawoffice.com?subject=Consultation%20Request"
+                  href="mailto:aggarwal_parveenkumar@yahoo.co.in?subject=Consultation%20Request"
                   className="group p-6 bg-secondary/40 border border-border rounded hover:border-accent transition-colors"
                 >
                   <div className="flex items-start gap-4">
@@ -105,7 +89,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-bold text-primary mb-1">Email</h4>
-                      <p className="text-sm text-muted-foreground">contact@sgrlawoffice.com</p>
+                      <p className="text-sm text-muted-foreground">aggarwal_parveenkumar@yahoo.co.in</p>
                     </div>
                   </div>
                 </a>
@@ -127,7 +111,7 @@ export default function Contact() {
               </div>
 
               <a
-                href="mailto:contact@sgrlawoffice.com?subject=Consultation%20Request"
+                href="mailto:aggarwal_parveenkumar@yahoo.co.in?subject=Consultation%20Request"
                 className="mt-10 inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary text-white font-bold rounded hover:bg-primary/90 transition-all duration-300 border border-transparent hover:border-accent"
               >
                 Compose Email

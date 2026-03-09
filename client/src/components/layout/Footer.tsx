@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Scale, Mail, Phone, MapPin, ChevronRight } from "lucide-react";
+import { Mail, Phone, MapPin, ChevronRight } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,7 +9,7 @@ export function Footer() {
           
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-3">
-              <Scale className="h-8 w-8 text-accent" />
+              <img src="/logo.jpeg" alt="SGR Law Offices logo" className="h-10 w-10 object-cover" />
               <div className="flex flex-col">
                 <span className="font-serif text-2xl font-bold tracking-wider text-white">SGR Law Offices</span>
               </div>
@@ -58,15 +58,15 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-muted/70">
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" />
-                <span>Supreme Court of India & High Court of Delhi, New Delhi</span>
+                <span>C-11, LGF, Panchsheel Enclave, Delhi, India, Delhi</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-accent shrink-0" />
-                <span>+91 98765 43210</span>
+                <span>+91 98739 35534</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-accent shrink-0" />
-                <span>contact@sgrlawoffice.com</span>
+                <span>aggarwal_parveenkumar@yahoo.co.in</span>
               </li>
             </ul>
           </div>
